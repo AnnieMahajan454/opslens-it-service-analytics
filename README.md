@@ -208,8 +208,4 @@ The change, alert and health figures depend on synthetic data and illustrate the
 
 ## Acknowledgements
 
-The project started from an earlier incident-analytics repository,
-[ServiceOps Data Pipeline](https://github.com/kalilank/serviceops-data-pipeline) by kalila, which used the
-same UCI dataset. OpsLens was rewritten from scratch and contains none of that repository's code or files.
-
 Incident data: Amaral, Fantinato & Peres, UCI Machine Learning Repository, doi:10.24432/C57S4H, CC BY 4.0.
