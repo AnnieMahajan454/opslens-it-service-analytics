@@ -1,0 +1,16 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table Service
+ref table Incident
+ref table Change
+ref table Alert
+ref table 'Attention Queue'
+ref table 'Source Freshness'
+ref table 'Pipeline Run'
+ref table 'Date'

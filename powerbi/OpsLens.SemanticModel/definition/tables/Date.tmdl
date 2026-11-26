@@ -1,0 +1,27 @@
+table Date
+	lineageTag: 72991d45-f674-53b8-8801-44e39f6ee1a7
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: dd08d874-9e2d-553c-b909-bb7845a2fc96
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column 'Week Start' = 'Date'[Date] - WEEKDAY('Date'[Date], 2) + 1
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 4a0ff372-8b22-5d4d-b957-5ee2fb07d7dc
+		summarizeBy: none
+
+	column Month = FORMAT('Date'[Date], "yyyy-mm")
+		dataType: string
+		lineageTag: 61210b87-bb9a-503c-8a60-3dc246791827
+		summarizeBy: none
+
+	partition Date = calculated
+		mode: import
+		source = CALENDAR(DATE(2016, 2, 1), DATE(2016, 7, 31))

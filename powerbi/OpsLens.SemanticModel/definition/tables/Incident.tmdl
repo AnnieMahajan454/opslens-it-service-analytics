@@ -1,0 +1,240 @@
+table Incident
+	lineageTag: 391556c8-ed08-5a7c-afde-b2a044448e35
+
+	measure 'Total Incidents' = COUNTROWS(Incident)
+		formatString: #,0
+		lineageTag: 1d0e6f7b-34f9-5428-b04f-61fdde141b2c
+
+	measure 'Active Incidents' = CALCULATE(COUNTROWS(Incident), Incident[is_open] = TRUE()) + 0
+		formatString: #,0
+		lineageTag: 8cf70fcc-a159-5fe4-acb3-fec7777cded4
+
+	measure 'Critical Active Incidents' = CALCULATE([Active Incidents], Incident[priority_level] = 1) + 0
+		formatString: #,0
+		lineageTag: 3f8b6681-e5f5-5e30-b1ab-9c9a27067d3f
+
+	measure 'Open SLA Breaches' = CALCULATE([Active Incidents], Incident[sla_status] = "Breached") + 0
+		formatString: #,0
+		lineageTag: 6c90d758-ef01-5a0e-b770-d8521120c868
+
+	measure 'Unassigned Active Incidents' = CALCULATE([Active Incidents], Incident[ownership_status] <> "Assigned") + 0
+		formatString: #,0
+		lineageTag: 1a58d2f1-1a4d-550c-a4e1-b11ed2a10849
+
+	measure 'Resolved Incidents' = CALCULATE(COUNTROWS(Incident), NOT ISBLANK(Incident[resolved_at]))
+		formatString: #,0
+		lineageTag: f6bdec75-42dd-5c1e-a120-d1b2c24fc0ba
+
+	measure 'Incidents Resolved by Date' = CALCULATE([Resolved Incidents], USERELATIONSHIP(Incident[resolved_date], 'Date'[Date]))
+		formatString: #,0
+		lineageTag: c3ccc90a-e310-56b7-919f-d1ab45b68696
+
+	measure 'SLA Compliance %' = DIVIDE(CALCULATE(COUNTROWS(Incident), Incident[sla_status] = "Met"), CALCULATE(COUNTROWS(Incident), Incident[sla_status] IN {"Met", "Missed"}))
+		formatString: 0.0%
+		lineageTag: 220f2f93-3e50-56d5-8c3e-90c634542de8
+
+	measure 'MTTR (hours)' = AVERAGE(Incident[resolution_hours])
+		formatString: #,0.0
+		lineageTag: faa8c145-4c57-5d54-9869-c25ec1b45ef8
+
+	measure 'Median Resolution (hours)' = MEDIAN(Incident[resolution_hours])
+		formatString: #,0.0
+		lineageTag: 0664435d-fbb0-5868-8c2a-04d0acb4ffce
+
+	measure 'Incident Service Coverage %' = DIVIDE(CALCULATE(COUNTROWS(Incident), Incident[service_mapping] = "category_map"), COUNTROWS(Incident))
+		formatString: 0.0%
+		lineageTag: 4d203298-6385-52f6-a8c3-657629d428da
+
+	column incident_number
+		dataType: string
+		lineageTag: b2262606-22fd-52d5-a32d-6adf84bcc1c8
+		summarizeBy: none
+		sourceColumn: incident_number
+
+	column opened_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 7c67f015-ca38-52d7-9b99-8cec64ee87a6
+		summarizeBy: none
+		sourceColumn: opened_at
+
+	column resolved_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: b6c9f9c5-36da-543c-87fb-57e9ec67c138
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+	column opened_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f462aef3-253c-5499-99c0-c52f83a59bf4
+		summarizeBy: none
+		sourceColumn: opened_date
+
+	column resolved_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 5bbc671b-5ee6-560c-8be6-a8f3daefd4c3
+		summarizeBy: none
+		sourceColumn: resolved_date
+
+	column current_state
+		dataType: string
+		lineageTag: adf32322-ae24-5a04-8ed5-05121f455b4e
+		summarizeBy: none
+		sourceColumn: current_state
+
+	column state_group
+		dataType: string
+		lineageTag: 9829753f-6fa8-512a-a884-1d1381197693
+		summarizeBy: none
+		sourceColumn: state_group
+
+	column is_open
+		dataType: boolean
+		lineageTag: bd62d03e-574b-518d-9726-2d3e97172d37
+		summarizeBy: none
+		sourceColumn: is_open
+
+	column open_or_resolved
+		dataType: string
+		lineageTag: d12ccc30-5d92-507f-acd2-870c030d0646
+		summarizeBy: none
+		sourceColumn: open_or_resolved
+
+	column priority
+		dataType: string
+		lineageTag: 119a4fed-fb54-57f0-9d37-63eef5509512
+		summarizeBy: none
+		sourceColumn: priority
+
+	column priority_level
+		dataType: int64
+		lineageTag: a2ad1bf1-5cb7-53db-8cbd-99de824af478
+		summarizeBy: none
+		sourceColumn: priority_level
+
+	column category
+		dataType: string
+		lineageTag: c037664a-c6fe-59d0-8601-8514dd00bd97
+		summarizeBy: none
+		sourceColumn: category
+
+	column assignment_group
+		dataType: string
+		lineageTag: 451012d4-5003-5ef2-9d0b-a5c72231d0f0
+		summarizeBy: none
+		sourceColumn: assignment_group
+
+	column assigned_to
+		dataType: string
+		lineageTag: 76a29264-4181-5320-b4ba-40ac36c1f916
+		summarizeBy: none
+		sourceColumn: assigned_to
+
+	column ownership_status
+		dataType: string
+		lineageTag: c56ed2ee-60ec-5607-9165-3717a64e7d8c
+		summarizeBy: none
+		sourceColumn: ownership_status
+
+	column service_id
+		dataType: string
+		lineageTag: b5def6aa-6cb9-5b92-a4e9-b5a94c871e64
+		summarizeBy: none
+		sourceColumn: service_id
+
+	column service_mapping
+		dataType: string
+		lineageTag: eb42215e-725f-5440-87d9-4f685c074d0d
+		summarizeBy: none
+		sourceColumn: service_mapping
+
+	column made_sla_source
+		dataType: boolean
+		lineageTag: 5ba3885e-1deb-5e2b-81da-105155e8644d
+		summarizeBy: none
+		sourceColumn: made_sla_source
+
+	column sla_basis
+		dataType: string
+		lineageTag: b9206616-57cf-5e00-9f56-843be5b447d1
+		summarizeBy: none
+		sourceColumn: sla_basis
+
+	column sla_target_hours
+		dataType: double
+		lineageTag: d4d736bf-411b-58d1-a8a5-487ef8ec138d
+		summarizeBy: none
+		sourceColumn: sla_target_hours
+
+	column sla_due_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 0e7cac5b-b54c-51ac-90ac-00be33979650
+		summarizeBy: none
+		sourceColumn: sla_due_at
+
+	column sla_status
+		dataType: string
+		lineageTag: 0cf3fb96-aa02-58b9-99e1-464e4aa0833e
+		summarizeBy: none
+		sourceColumn: sla_status
+
+	column resolution_hours
+		dataType: double
+		lineageTag: 978e67d6-87b1-59e1-83c5-091f013ada67
+		summarizeBy: none
+		sourceColumn: resolution_hours
+
+	column age_hours
+		dataType: double
+		lineageTag: 61f3e3e8-5c2c-5260-99c2-26b6db8edc52
+		summarizeBy: none
+		sourceColumn: age_hours
+
+	column hours_since_update
+		dataType: double
+		lineageTag: 8c73a591-37bd-521a-9cc9-4f852d3f35f9
+		summarizeBy: none
+		sourceColumn: hours_since_update
+
+	column reassignment_count
+		dataType: int64
+		lineageTag: 59ada241-6679-5bfa-bb7d-63be510e5c3c
+		summarizeBy: none
+		sourceColumn: reassignment_count
+
+	column reopen_count
+		dataType: int64
+		lineageTag: e249d9c6-a51f-5f84-9c67-8b37cc43161e
+		summarizeBy: none
+		sourceColumn: reopen_count
+
+	column quality_flags
+		dataType: string
+		lineageTag: b769a7bb-e25b-5c83-9b6f-327b853e825e
+		summarizeBy: none
+		sourceColumn: quality_flags
+
+	partition Incident = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="core",Item="incident"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"incident_number", "opened_at", "resolved_at", "current_state", "state_group",
+				        "is_open", "priority", "priority_level", "category", "assignment_group", "assigned_to", "ownership_status",
+				        "service_id", "service_mapping", "made_sla_source", "sla_basis", "sla_target_hours", "sla_due_at",
+				        "sla_status", "resolution_hours", "age_hours", "hours_since_update", "reassignment_count", "reopen_count",
+				        "quality_flags"}),
+				    Numbers = Table.TransformColumnTypes(Kept, {{"sla_target_hours", type number}, {"resolution_hours", type number},
+				        {"age_hours", type number}, {"hours_since_update", type number}, {"priority_level", Int64.Type}}),
+				    Priority = Table.ReplaceValue(Numbers, null, "Unknown", Replacer.ReplaceValue, {"priority"}),
+				    OpenedDate = Table.AddColumn(Priority, "opened_date", each DateTime.Date([opened_at]), type date),
+				    ResolvedDate = Table.AddColumn(OpenedDate, "resolved_date", each
+				        if [resolved_at] = null then null else DateTime.Date([resolved_at]), type date),
+				    Result = Table.AddColumn(ResolvedDate, "open_or_resolved", each if [is_open] then "Open" else "Resolved / closed", type text)
+				in
+				    Result

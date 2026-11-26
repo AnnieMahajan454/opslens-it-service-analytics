@@ -1,0 +1,20 @@
+# Local PostgreSQL for OpsLens. Values come from .env (copy .env.example first).
+services:
+  postgres:
+    image: postgres:16
+    container_name: opslens-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-opslens}
+      POSTGRES_USER: ${DB_USER:-opslens}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    ports:
+      - "${DB_PORT:-5436}:5432"
+    volumes:
+      - opslens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  opslens_pgdata:

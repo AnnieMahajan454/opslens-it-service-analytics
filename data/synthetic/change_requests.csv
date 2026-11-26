@@ -1,0 +1,119 @@
+short_description,change_type,risk_level,service_id,planned_start,planned_end,actual_start,actual_end,status,implementation_outcome,updated_at,change_id,change_owner,assignment_group
+Application version upgrade,normal,low,SVC04,2016-05-06 19:00:00,2016-05-06 23:00:00,2016-05-06 19:02:00,2016-05-06 23:19:00,completed,successful,2016-05-06 23:19:00,CHG0030001,Change Owner 07,ERP Support
+Add capacity to storage pool,standard,low,SVC09,2016-05-24 19:00:00,2016-05-24 21:00:00,2016-05-24 19:00:00,2016-05-24 21:28:00,completed,successful,2016-05-24 21:28:00,CHG0030002,Change Owner 09,End User Computing
+Database index maintenance,standard,low,SVC02,2016-05-21 18:00:00,2016-05-21 19:30:00,2016-05-21 18:08:00,2016-05-21 20:09:00,completed,successful,2016-05-21 20:09:00,CHG0030003,Change Owner 04,Identity Team
+Hotfix for production defect,emergency,medium,SVC09,2016-05-13 07:27:00,2016-05-13 11:27:00,2016-05-13 07:38:00,2016-05-13 11:54:00,completed,successful,2016-05-13 11:54:00,CHG0030004,Change Owner 22,End User Computing
+Add capacity to storage pool,standard,low,SVC04,2016-04-25 21:00:00,2016-04-25 22:30:00,2016-04-25 21:11:00,2016-04-25 22:31:00,completed,successful,2016-04-25 22:31:00,CHG0030005,Change Owner 23,ERP Support
+Hotfix for production defect,emergency,medium,SVC09,2016-05-08 21:47:00,2016-05-08 22:47:00,2016-05-08 21:55:00,2016-05-08 23:34:00,completed,successful,2016-05-08 23:34:00,CHG0030006,Change Owner 22,End User Computing
+Firewall rule update,standard,low,SVC01,2016-05-15 21:00:00,2016-05-15 22:30:00,2016-05-15 21:10:00,2016-05-15 22:33:00,completed,successful,2016-05-15 22:33:00,CHG0030007,Change Owner 05,Messaging Team
+Monthly OS patching,standard,low,SVC10,2016-05-25 22:00:00,2016-05-26 00:00:00,2016-05-25 22:04:00,2016-05-26 00:16:00,completed,successful,2016-05-26 00:16:00,CHG0030008,Change Owner 05,Payments Engineering
+Database minor version upgrade,normal,high,SVC07,2016-05-21 22:00:00,2016-05-22 00:00:00,2016-05-21 22:00:00,2016-05-22 00:23:00,completed,successful,2016-05-22 00:23:00,CHG0030009,Change Owner 21,Digital Channels
+Database index maintenance,standard,low,SVC03,2016-05-27 18:00:00,2016-05-27 22:00:00,2016-05-27 18:08:00,2016-05-27 22:20:00,failed,failed_rolled_back,2016-05-27 22:20:00,CHG0030010,Change Owner 04,Network Operations
+Application version upgrade,normal,medium,SVC03,2016-05-20 19:00:00,2016-05-20 22:00:00,,,cancelled,,2016-05-11 19:00:00,CHG0030011,Change Owner 20,Network Operations
+Database index maintenance,standard,low,SVC06,2016-05-14 19:00:00,2016-05-14 19:30:00,2016-05-14 19:02:00,2016-05-14 19:17:00,completed,successful,2016-05-14 19:17:00,CHG0030012,Change Owner 05,ITSM Platform Team
+Database index maintenance,standard,low,SVC05,2016-06-03 22:00:00,2016-06-04 00:00:00,,,scheduled,,2016-05-30 22:00:00,CHG0030013,Change Owner 24,HR Applications
+Integration endpoint migration,normal,medium,SVC06,2016-05-26 22:00:00,2016-05-27 00:00:00,2016-05-26 22:07:00,2016-05-26 23:51:00,completed,successful,2016-05-26 23:51:00,CHG0030014,Change Owner 08,ITSM Platform Team
+Network switch firmware upgrade,normal,low,SVC01,2016-05-07 18:00:00,2016-05-07 18:30:00,2016-05-07 18:02:00,2016-05-07 18:44:00,completed,successful,2016-05-07 18:44:00,CHG0030015,Change Owner 18,Messaging Team
+Monthly OS patching,standard,low,SVC08,2016-05-23 19:00:00,2016-05-23 19:30:00,2016-05-23 19:13:00,2016-05-23 19:45:00,completed,successful,2016-05-23 19:45:00,CHG0030016,Change Owner 22,Data Platform Team
+Load balancer configuration change,normal,low,SVC07,2016-05-17 18:00:00,2016-05-17 19:00:00,2016-05-17 18:14:00,2016-05-17 19:02:00,completed,successful,2016-05-17 19:02:00,CHG0030017,Change Owner 08,Digital Channels
+Application version upgrade,normal,low,SVC09,2016-04-25 18:00:00,2016-04-25 22:00:00,,,cancelled,,2016-04-24 18:00:00,CHG0030018,Change Owner 08,End User Computing
+Add capacity to storage pool,standard,low,SVC04,2016-05-23 18:00:00,2016-05-23 19:00:00,2016-05-23 18:12:00,2016-05-23 19:08:00,completed,successful_with_issues,2016-05-23 19:08:00,CHG0030019,Change Owner 14,ERP Support
+Integration endpoint migration,normal,high,SVC04,2016-05-13 19:00:00,2016-05-13 19:30:00,2016-05-13 19:01:00,2016-05-13 19:58:00,completed,successful,2016-05-13 19:58:00,CHG0030020,Change Owner 16,ERP Support
+Certificate renewal,standard,low,SVC09,2016-04-23 19:00:00,2016-04-23 19:30:00,2016-04-23 19:07:00,2016-04-23 19:42:00,completed,successful,2016-04-23 19:42:00,CHG0030021,Change Owner 19,End User Computing
+Network switch firmware upgrade,normal,low,SVC10,2016-06-07 22:00:00,2016-06-07 23:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030022,Change Owner 22,Payments Engineering
+Application version upgrade,normal,medium,SVC07,2016-04-28 20:00:00,2016-04-28 22:00:00,2016-04-28 20:02:00,2016-04-28 21:42:00,completed,successful,2016-04-28 21:42:00,CHG0030023,Change Owner 03,Digital Channels
+Database index maintenance,standard,low,SVC06,2016-04-22 19:00:00,2016-04-22 20:30:00,2016-04-22 19:14:00,2016-04-22 21:17:00,completed,successful,2016-04-22 21:17:00,CHG0030024,Change Owner 21,ITSM Platform Team
+Add capacity to storage pool,standard,low,SVC03,2016-05-10 18:00:00,2016-05-10 18:30:00,2016-05-10 18:04:00,2016-05-10 18:31:00,completed,successful,2016-05-10 18:31:00,CHG0030025,Change Owner 07,Network Operations
+Database minor version upgrade,normal,medium,SVC05,2016-04-21 18:00:00,2016-04-21 22:00:00,2016-04-21 18:08:00,2016-04-21 21:50:00,completed,successful,2016-04-21 21:50:00,CHG0030026,Change Owner 06,HR Applications
+Network switch firmware upgrade,normal,high,SVC02,2016-04-23 19:00:00,2016-04-23 22:00:00,2016-04-23 19:11:00,2016-04-23 22:28:00,completed,successful,2016-04-23 22:28:00,CHG0030027,Change Owner 02,Identity Team
+Add capacity to storage pool,standard,low,SVC04,2016-06-17 19:00:00,2016-06-17 23:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030028,Change Owner 18,ERP Support
+Database minor version upgrade,normal,high,SVC04,2016-05-01 19:00:00,2016-05-01 21:00:00,2016-05-01 19:10:00,2016-05-01 21:40:00,completed,successful_with_issues,2016-05-01 21:40:00,CHG0030029,Change Owner 06,ERP Support
+Network switch firmware upgrade,normal,low,SVC01,2016-05-29 19:00:00,2016-05-29 20:00:00,2016-05-29 19:14:00,2016-05-29 20:16:00,completed,successful,2016-05-29 20:16:00,CHG0030030,Change Owner 01,Messaging Team
+Database minor version upgrade,normal,high,SVC05,2016-04-22 20:00:00,2016-04-22 21:30:00,2016-04-22 20:12:00,2016-04-22 22:05:00,completed,successful_with_issues,2016-04-22 22:05:00,CHG0030031,Change Owner 01,HR Applications
+Database index maintenance,standard,low,SVC10,2016-05-10 18:00:00,2016-05-10 18:30:00,2016-05-10 18:11:00,2016-05-10 19:07:00,completed,successful,2016-05-10 19:07:00,CHG0030032,Change Owner 17,Payments Engineering
+Database index maintenance,standard,low,SVC01,2016-06-20 21:00:00,2016-06-20 21:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030033,Change Owner 22,Messaging Team
+Database minor version upgrade,normal,medium,SVC07,2016-04-22 20:00:00,2016-04-22 23:00:00,2016-04-22 20:03:00,2016-04-22 23:29:00,completed,successful_with_issues,2016-04-22 23:29:00,CHG0030034,Change Owner 22,Digital Channels
+Database index maintenance,standard,low,SVC09,2016-04-28 19:00:00,2016-04-28 21:00:00,2016-04-28 19:12:00,2016-04-28 21:35:00,completed,successful,2016-04-28 21:35:00,CHG0030035,Change Owner 19,End User Computing
+Database index maintenance,standard,low,SVC05,2016-05-05 21:00:00,2016-05-06 00:00:00,2016-05-05 21:10:00,2016-05-06 00:19:00,completed,successful,2016-05-06 00:19:00,CHG0030036,Change Owner 16,HR Applications
+Network switch firmware upgrade,normal,medium,SVC05,2016-06-02 22:00:00,2016-06-02 23:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030037,Change Owner 22,HR Applications
+Certificate renewal,standard,low,SVC01,2016-04-20 19:00:00,2016-04-20 21:00:00,2016-04-20 19:02:00,2016-04-20 21:11:00,completed,successful,2016-04-20 21:11:00,CHG0030038,Change Owner 23,Messaging Team
+Load balancer configuration change,normal,high,SVC04,2016-04-30 18:00:00,2016-04-30 18:30:00,2016-04-30 18:07:00,2016-04-30 18:28:00,completed,successful,2016-04-30 18:28:00,CHG0030039,Change Owner 02,ERP Support
+Load balancer configuration change,normal,low,SVC03,2016-05-28 22:00:00,2016-05-29 01:00:00,2016-05-28 22:14:00,2016-05-29 01:33:00,completed,successful,2016-05-29 01:33:00,CHG0030040,Change Owner 18,Network Operations
+Monthly OS patching,standard,low,SVC08,2016-05-10 19:00:00,2016-05-10 23:00:00,2016-05-10 19:15:00,2016-05-10 23:35:00,completed,successful,2016-05-10 23:35:00,CHG0030041,Change Owner 23,Data Platform Team
+Certificate renewal,standard,low,SVC06,2016-06-04 18:00:00,2016-06-04 19:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030042,Change Owner 13,ITSM Platform Team
+Integration endpoint migration,normal,medium,SVC07,2016-05-23 20:00:00,2016-05-23 23:00:00,2016-05-23 20:01:00,2016-05-23 22:54:00,completed,successful,2016-05-23 22:54:00,CHG0030043,Change Owner 23,Digital Channels
+Database index maintenance,standard,low,SVC01,2016-05-18 20:00:00,2016-05-18 22:00:00,2016-05-18 20:13:00,2016-05-18 22:27:00,completed,successful,2016-05-18 22:27:00,CHG0030044,Change Owner 08,Messaging Team
+Certificate renewal,standard,low,SVC08,2016-04-19 21:00:00,2016-04-19 22:30:00,2016-04-19 21:12:00,2016-04-19 23:08:00,completed,successful,2016-04-19 23:08:00,CHG0030045,Change Owner 20,Data Platform Team
+Certificate renewal,standard,low,SVC02,2016-06-14 21:00:00,2016-06-14 22:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030046,Change Owner 02,Identity Team
+Monthly OS patching,standard,low,SVC08,2016-05-16 20:00:00,2016-05-16 22:00:00,2016-05-16 20:13:00,2016-05-16 22:09:00,completed,successful,2016-05-16 22:09:00,CHG0030047,Change Owner 24,Data Platform Team
+Certificate renewal,standard,low,SVC02,2016-06-14 18:00:00,2016-06-14 18:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030048,Change Owner 01,Identity Team
+Load balancer configuration change,normal,medium,SVC08,2016-06-16 18:00:00,2016-06-16 21:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030049,Change Owner 23,Data Platform Team
+Monthly OS patching,standard,low,SVC10,2016-06-10 18:00:00,2016-06-10 19:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030050,Change Owner 19,Payments Engineering
+Certificate renewal,standard,low,SVC07,2016-06-20 19:00:00,2016-06-20 19:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030051,Change Owner 04,Digital Channels
+Application version upgrade,normal,medium,SVC10,2016-04-20 20:00:00,2016-04-20 23:00:00,2016-04-20 20:11:00,2016-04-20 22:55:00,completed,successful,2016-04-20 22:55:00,CHG0030052,Change Owner 14,Payments Engineering
+Load balancer configuration change,normal,low,SVC06,2016-06-13 21:00:00,2016-06-14 01:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030053,Change Owner 06,ITSM Platform Team
+Load balancer configuration change,normal,medium,SVC08,2016-05-26 22:00:00,2016-05-26 23:30:00,2016-05-26 22:07:00,2016-05-27 00:10:00,completed,successful_with_issues,2016-05-27 00:10:00,CHG0030054,Change Owner 08,Data Platform Team
+Network switch firmware upgrade,normal,high,SVC01,2016-05-31 20:00:00,2016-05-31 21:00:00,,,scheduled,,2016-05-23 20:00:00,CHG0030055,Change Owner 12,Messaging Team
+Integration endpoint migration,normal,medium,SVC10,2016-06-19 20:00:00,2016-06-19 23:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030056,Change Owner 07,Payments Engineering
+Certificate renewal,standard,low,SVC09,2016-05-08 21:00:00,2016-05-09 01:00:00,2016-05-08 21:14:00,2016-05-09 01:44:00,completed,successful,2016-05-09 01:44:00,CHG0030057,Change Owner 13,End User Computing
+Integration endpoint migration,normal,medium,SVC08,2016-06-06 22:00:00,2016-06-06 23:30:00,,,scheduled,,2016-05-30 22:00:00,CHG0030058,Change Owner 11,Data Platform Team
+Certificate renewal,standard,low,SVC05,2016-05-09 19:00:00,2016-05-09 19:30:00,2016-05-09 19:10:00,2016-05-09 19:27:00,completed,successful,2016-05-09 19:27:00,CHG0030059,Change Owner 07,HR Applications
+Database minor version upgrade,normal,medium,SVC02,2016-05-04 20:00:00,2016-05-04 21:00:00,2016-05-04 20:09:00,2016-05-04 20:49:00,completed,successful,2016-05-04 20:49:00,CHG0030060,Change Owner 02,Identity Team
+Hotfix for production defect,emergency,medium,SVC08,2016-04-25 23:06:00,2016-04-25 23:36:00,2016-04-25 23:21:00,2016-04-26 00:01:00,completed,successful,2016-04-26 00:01:00,CHG0030061,Change Owner 09,Data Platform Team
+Emergency security patch,emergency,medium,SVC02,2016-05-23 02:21:00,2016-05-23 04:21:00,2016-05-23 02:22:00,2016-05-23 04:11:00,completed,successful,2016-05-23 04:11:00,CHG0030062,Change Owner 03,Identity Team
+Revert faulty configuration,emergency,high,SVC10,2016-06-09 21:15:00,2016-06-10 00:15:00,,,scheduled,,2016-05-31 14:55:00,CHG0030063,Change Owner 13,Payments Engineering
+Add capacity to storage pool,standard,low,SVC10,2016-05-25 20:00:00,2016-05-25 23:00:00,2016-05-25 20:03:00,2016-05-25 23:43:00,completed,successful,2016-05-25 23:43:00,CHG0030064,Change Owner 22,Payments Engineering
+Add capacity to storage pool,standard,low,SVC09,2016-04-23 19:00:00,2016-04-23 19:30:00,2016-04-23 19:15:00,2016-04-23 19:43:00,completed,successful,2016-04-23 19:43:00,CHG0030065,Change Owner 23,End User Computing
+Load balancer configuration change,normal,low,SVC05,2016-06-12 22:00:00,2016-06-13 02:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030066,Change Owner 04,HR Applications
+Firewall rule update,standard,low,SVC03,2016-04-23 18:00:00,2016-04-23 19:00:00,2016-04-23 18:09:00,2016-04-23 19:17:00,completed,successful,2016-04-23 19:17:00,CHG0030067,Change Owner 09,Network Operations
+Database index maintenance,standard,low,SVC02,2016-06-10 18:00:00,2016-06-10 20:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030068,Change Owner 09,Identity Team
+Database index maintenance,standard,low,SVC05,2016-06-08 18:00:00,2016-06-08 19:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030069,Change Owner 21,HR Applications
+Certificate renewal,standard,low,SVC10,2016-05-26 21:00:00,2016-05-26 21:30:00,2016-05-26 21:13:00,2016-05-26 21:44:00,completed,successful,2016-05-26 21:44:00,CHG0030070,Change Owner 11,Payments Engineering
+Add capacity to storage pool,standard,low,SVC07,2016-06-05 18:00:00,2016-06-05 20:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030071,Change Owner 09,Digital Channels
+Monthly OS patching,standard,low,SVC09,2016-05-28 21:00:00,2016-05-28 21:30:00,2016-05-28 21:11:00,2016-05-28 22:00:00,completed,successful,2016-05-28 22:00:00,CHG0030072,Change Owner 07,End User Computing
+Database index maintenance,standard,low,SVC08,2016-06-19 21:00:00,2016-06-19 21:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030073,Change Owner 08,Data Platform Team
+Load balancer configuration change,normal,medium,SVC09,2016-05-23 18:00:00,2016-05-23 19:00:00,,,cancelled,,2016-05-21 18:00:00,CHG0030074,Change Owner 04,End User Computing
+Load balancer configuration change,normal,medium,SVC05,2016-06-01 20:00:00,2016-06-01 22:00:00,,,scheduled,,2016-05-24 20:00:00,CHG0030075,Change Owner 08,HR Applications
+Monthly OS patching,standard,low,SVC04,2016-06-10 22:00:00,2016-06-11 02:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030076,Change Owner 09,ERP Support
+Load balancer configuration change,normal,high,SVC09,2016-05-10 18:00:00,2016-05-10 19:30:00,2016-05-10 18:15:00,2016-05-10 20:20:00,completed,successful,2016-05-10 20:20:00,CHG0030077,Change Owner 12,End User Computing
+Firewall rule update,standard,low,SVC06,2016-05-03 19:00:00,2016-05-03 22:00:00,2016-05-03 19:13:00,2016-05-03 21:55:00,completed,successful,2016-05-03 21:55:00,CHG0030078,Change Owner 13,ITSM Platform Team
+Hotfix for production defect,emergency,high,SVC01,2016-04-28 02:47:00,2016-04-28 05:47:00,,,cancelled,,2016-04-22 02:47:00,CHG0030079,Change Owner 15,Messaging Team
+Monthly OS patching,standard,low,SVC03,2016-05-23 19:00:00,2016-05-23 19:30:00,2016-05-23 19:08:00,2016-05-23 19:39:00,completed,successful,2016-05-23 19:39:00,CHG0030080,Change Owner 11,Network Operations
+Network switch firmware upgrade,normal,high,SVC08,2016-06-04 18:00:00,2016-06-04 21:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030081,Change Owner 21,Data Platform Team
+Application version upgrade,normal,medium,SVC02,2016-05-26 18:00:00,2016-05-26 22:00:00,2016-05-26 18:03:00,2016-05-26 22:11:00,completed,successful,2016-05-26 22:11:00,CHG0030082,Change Owner 02,Identity Team
+Certificate renewal,standard,low,SVC06,2016-05-20 21:00:00,2016-05-20 22:00:00,2016-05-20 21:13:00,2016-05-20 22:29:00,completed,successful,2016-05-20 22:29:00,CHG0030083,Change Owner 06,ITSM Platform Team
+Add capacity to storage pool,standard,low,SVC08,2016-06-08 19:00:00,2016-06-08 20:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030084,Change Owner 15,Data Platform Team
+Firewall rule update,standard,low,SVC05,2016-06-17 22:00:00,2016-06-17 23:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030085,Change Owner 12,HR Applications
+Emergency security patch,emergency,high,SVC05,2016-05-28 04:58:00,2016-05-28 06:28:00,2016-05-28 05:10:00,2016-05-28 07:14:00,completed,successful,2016-05-28 07:14:00,CHG0030086,Change Owner 19,HR Applications
+Database index maintenance,standard,low,SVC01,2016-06-15 21:00:00,2016-06-15 22:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030087,Change Owner 22,Messaging Team
+Application version upgrade,normal,low,SVC05,2016-05-07 22:00:00,2016-05-07 23:30:00,2016-05-07 22:06:00,2016-05-07 23:55:00,completed,successful,2016-05-07 23:55:00,CHG0030088,Change Owner 21,HR Applications
+Application version upgrade,normal,medium,SVC01,2016-06-08 20:00:00,2016-06-09 00:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030089,Change Owner 10,Messaging Team
+Add capacity to storage pool,standard,low,SVC04,2016-04-28 22:00:00,2016-04-28 23:30:00,2016-04-28 22:08:00,2016-04-29 00:11:00,completed,successful,2016-04-29 00:11:00,CHG0030090,Change Owner 24,ERP Support
+Application version upgrade,normal,low,SVC02,2016-04-29 19:00:00,2016-04-29 23:00:00,2016-04-29 19:12:00,2016-04-29 23:46:00,completed,successful,2016-04-29 23:46:00,CHG0030091,Change Owner 13,Identity Team
+Add capacity to storage pool,standard,low,SVC06,2016-06-16 20:00:00,2016-06-16 23:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030092,Change Owner 04,ITSM Platform Team
+Application version upgrade,normal,high,SVC10,2016-06-06 20:00:00,2016-06-06 23:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030093,Change Owner 21,Payments Engineering
+Network switch firmware upgrade,normal,medium,SVC02,2016-04-29 18:00:00,2016-04-29 18:30:00,2016-04-29 18:15:00,2016-04-29 18:32:00,completed,successful,2016-04-29 18:32:00,CHG0030094,Change Owner 13,Identity Team
+Firewall rule update,standard,low,SVC07,2016-06-15 18:00:00,2016-06-15 20:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030095,Change Owner 09,Digital Channels
+Monthly OS patching,standard,low,SVC08,2016-05-27 19:00:00,2016-05-27 20:30:00,2016-05-27 19:11:00,2016-05-27 20:55:00,completed,successful_with_issues,2016-05-27 20:55:00,CHG0030096,Change Owner 13,Data Platform Team
+Monthly OS patching,standard,low,SVC02,2016-06-15 19:00:00,2016-06-15 23:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030097,Change Owner 02,Identity Team
+Network switch firmware upgrade,normal,medium,SVC10,2016-05-05 18:00:00,2016-05-05 21:00:00,2016-05-05 18:06:00,2016-05-05 21:38:00,completed,successful,2016-05-05 21:38:00,CHG0030098,Change Owner 20,Payments Engineering
+Database index maintenance,standard,low,SVC09,2016-05-09 19:00:00,2016-05-09 19:30:00,2016-05-09 19:00:00,2016-05-09 19:18:00,completed,successful,2016-05-09 19:18:00,CHG0030099,Change Owner 11,End User Computing
+Database index maintenance,standard,low,SVC03,2016-05-24 22:00:00,2016-05-24 22:30:00,2016-05-24 22:15:00,2016-05-24 22:53:00,completed,successful,2016-05-24 22:53:00,CHG0030100,Change Owner 04,Network Operations
+Firewall rule update,standard,low,SVC09,2016-05-14 21:00:00,2016-05-15 01:00:00,,,cancelled,,2016-05-13 21:00:00,CHG0030101,Change Owner 13,End User Computing
+Database index maintenance,standard,low,SVC08,2016-04-23 18:00:00,2016-04-23 19:30:00,2016-04-23 18:02:00,2016-04-23 19:20:00,completed,successful,2016-04-23 19:20:00,CHG0030102,Change Owner 23,Data Platform Team
+Database index maintenance,standard,low,SVC09,2016-06-10 21:00:00,2016-06-10 21:30:00,,,scheduled,,2016-05-31 14:55:00,CHG0030103,Change Owner 24,End User Computing
+Database minor version upgrade,normal,high,SVC04,2016-05-24 20:00:00,2016-05-24 22:00:00,2016-05-24 20:03:00,2016-05-24 22:03:00,completed,successful,2016-05-24 22:03:00,CHG0030104,Change Owner 05,ERP Support
+Integration endpoint migration,normal,high,SVC02,2016-04-24 18:00:00,2016-04-24 20:00:00,2016-04-24 18:11:00,2016-04-24 20:42:00,completed,successful,2016-04-24 20:42:00,CHG0030105,Change Owner 18,Identity Team
+Database minor version upgrade,normal,low,SVC06,2016-06-16 21:00:00,2016-06-17 01:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030106,Change Owner 20,ITSM Platform Team
+Add capacity to storage pool,standard,low,SVC03,2016-06-15 21:00:00,2016-06-15 22:00:00,,,scheduled,,2016-05-31 14:55:00,CHG0030107,Change Owner 18,Network Operations
+Monthly OS patching,standard,low,SVC07,2016-06-06 22:00:00,2016-06-07 01:00:00,,,scheduled,,2016-05-28 22:00:00,CHG0030108,Change Owner 20,Digital Channels
+Revert faulty configuration,emergency,medium,SVC03,2016-05-11 11:58:00,2016-05-11 15:58:00,2016-05-11 12:08:00,2016-05-11 16:10:00,completed,successful,2016-05-11 16:10:00,CHG0030109,Change Owner 22,Network Operations
+Firewall rule update,standard,low,SVC02,2016-06-03 19:00:00,2016-06-03 21:00:00,,,scheduled,,2016-05-27 19:00:00,CHG0030110,Change Owner 11,Identity Team
+Core switch firmware upgrade (site A),normal,high,SVC03,2016-05-31 12:00:00,2016-05-31 14:00:00,2016-05-31 12:05:00,,in_progress,,2016-05-31 14:35:00,CHG0030111,Change Owner 06,Network Operations
+Emergency patch for ERP invoice batch job,emergency,medium,SVC04,2016-05-31 13:30:00,2016-05-31 16:00:00,2016-05-31 13:40:00,,in_progress,,2016-05-31 14:20:00,CHG0030112,Change Owner 12,ERP Support
+Service desk platform version upgrade,normal,medium,SVC06,2016-05-30 19:00:00,2016-05-30 22:00:00,2016-05-30 19:02:00,2016-05-30 21:10:00,failed,failed_rolled_back,2016-05-30 21:15:00,CHG0030113,Change Owner 10,ITSM Platform Team
+SSO identity provider certificate rotation,normal,high,SVC02,2016-06-02 20:00:00,2016-06-02 22:00:00,,,scheduled,,2016-05-31 12:00:00,CHG0030114,Change Owner 24,Identity Team
+Hotfix for production defect,emergency,medium,SVC09,2016-05-08 21:47:00,2016-05-08 22:47:00,2016-05-08 21:55:00,2016-05-08 23:34:00,completed,successful,2016-05-08 23:34:00,CHG0030006,Change Owner 22,End User Computing
+Application version upgrade,normal,medium,SVC03,2016-05-20 19:00:00,2016-05-20 18:00:00,,,cancelled,,2016-05-11 19:00:00,CHG0039001,Change Owner 20,Network Operations
+Database index maintenance,standard,low,SVC99,2016-05-14 19:00:00,2016-05-14 19:30:00,2016-05-14 19:02:00,2016-05-14 19:17:00,completed,successful,2016-05-14 19:17:00,CHG0039002,Change Owner 05,ITSM Platform Team
+Database index maintenance,emergency,,SVC05,2016-06-03 22:00:00,2016-06-04 00:00:00,,,scheduled,,2016-05-30 22:00:00,CHG0039003,Change Owner 24,HR Applications

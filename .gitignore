@@ -1,0 +1,18 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# secrets
+.env
+
+# source data is downloaded, not committed (see scripts/download_dataset.py)
+data/raw/
+data/processed/
+logs/
+
+# Power BI local files
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

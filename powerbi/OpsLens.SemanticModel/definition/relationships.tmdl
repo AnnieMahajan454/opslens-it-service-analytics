@@ -1,0 +1,32 @@
+relationship 9bebc1c7-142e-5ff4-8885-36cb1bd269eb
+	fromColumn: Incident.service_id
+	toColumn: Service.service_id
+
+relationship c291edbe-8b98-50d6-95ff-b39987c8f2df
+	fromColumn: Change.service_id
+	toColumn: Service.service_id
+
+relationship 0f72064a-fb6e-5cdb-8e40-1770876cc6de
+	fromColumn: Alert.service_id
+	toColumn: Service.service_id
+
+relationship 4f177c8c-17bd-5a92-a294-0c986b31fe47
+	fromColumn: 'Attention Queue'.service_id
+	toColumn: Service.service_id
+
+relationship 8e550062-0d1a-552f-8c58-be48748f15a6
+	fromColumn: Incident.opened_date
+	toColumn: 'Date'.Date
+
+relationship 609a7a4b-03c0-5307-8b73-df9eec0aba03
+	isActive: false
+	fromColumn: Incident.resolved_date
+	toColumn: 'Date'.Date
+
+relationship adf4a561-bc44-5daf-bb2e-87937f4ff658
+	fromColumn: Change.planned_start_date
+	toColumn: 'Date'.Date
+
+relationship c9b93c8c-fa70-5a08-b49f-6c6d1fcd901f
+	fromColumn: Alert.first_detected_date
+	toColumn: 'Date'.Date

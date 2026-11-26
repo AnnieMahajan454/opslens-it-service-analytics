@@ -1,0 +1,5 @@
+expression PgServer = "localhost:5436" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 12826b8d-324d-55b2-8a95-04aef68439c0
+
+expression PgDatabase = "opslens" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c8d6448e-3b3f-5b76-b3bc-739afabee492

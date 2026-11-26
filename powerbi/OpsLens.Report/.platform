@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "OpsLens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3be609c9-e77e-5136-afa5-e5610ebceda6"
+  }
+}

@@ -1,0 +1,175 @@
+table Alert
+	lineageTag: 0a121f20-8df7-5f2c-ad1a-38954ede9d21
+
+	measure 'Total Alerts' = COUNTROWS(Alert)
+		formatString: #,0
+		lineageTag: cb10dd6e-1d6a-5120-97de-a42b9bf4e8de
+
+	measure 'Active Alerts' = CALCULATE(COUNTROWS(Alert), Alert[status] = "open") + 0
+		formatString: #,0
+		lineageTag: 786a6679-012c-5c8e-b1a4-ce07257915fe
+
+	measure 'Critical Active Alerts' = CALCULATE([Active Alerts], Alert[severity] = "critical") + 0
+		formatString: #,0
+		lineageTag: 55508f1c-8f45-58d6-ad8d-b5da6ec23cf5
+
+	measure 'Unacknowledged Active Alerts' = CALCULATE([Active Alerts], Alert[acknowledged] = FALSE()) + 0
+		formatString: #,0
+		lineageTag: 15fb9e7a-76a0-588f-9e7a-5a5e12089680
+
+	measure 'Alerts Linked to Incident' = CALCULATE(COUNTROWS(Alert), NOT ISBLANK(Alert[related_incident_number])) + 0
+		formatString: #,0
+		lineageTag: be3c396e-1445-52e3-b102-6c92ea0f00d5
+
+	measure 'Acknowledgement Rate %' = DIVIDE(CALCULATE(COUNTROWS(Alert), Alert[acknowledged] = TRUE()), [Total Alerts])
+		formatString: 0.0%
+		lineageTag: 8c49ee15-6680-5bc0-999f-15a70b810b7c
+
+	column alert_id
+		dataType: string
+		lineageTag: 01d0f712-5387-54d0-ba18-c7d0ba718b4b
+		summarizeBy: none
+		sourceColumn: alert_id
+
+	column alert_source
+		dataType: string
+		lineageTag: 86265447-f34e-5fbe-a250-98a253d1f7d7
+		summarizeBy: none
+		sourceColumn: alert_source
+
+	column service_id
+		dataType: string
+		lineageTag: 0539f4cf-e02a-57fa-b889-f1e43dd62b3d
+		summarizeBy: none
+		sourceColumn: service_id
+
+	column resource_name
+		dataType: string
+		lineageTag: 7b3ee1f2-a8b4-5456-93b5-9edd77eae0a2
+		summarizeBy: none
+		sourceColumn: resource_name
+
+	column alert_name
+		dataType: string
+		lineageTag: 5f212ebd-5b22-5053-bc74-0f61e51b1bd8
+		summarizeBy: none
+		sourceColumn: alert_name
+
+	column severity
+		dataType: string
+		lineageTag: a5c88964-c8c9-59d5-ba3c-15251da85322
+		summarizeBy: none
+		sourceColumn: severity
+
+	column first_detected_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 1a0a463c-4c87-56bb-9651-5e853eb6d7b1
+		summarizeBy: none
+		sourceColumn: first_detected_at
+
+	column last_detected_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: b4ebf0e7-a2a1-5f83-b7c7-7cd021ee27ea
+		summarizeBy: none
+		sourceColumn: last_detected_at
+
+	column first_detected_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7db19ad8-278d-5e38-a5d5-264e1fd4ea9b
+		summarizeBy: none
+		sourceColumn: first_detected_date
+
+	column occurrence_count
+		dataType: int64
+		lineageTag: 626a6284-b21f-5c7d-8942-5f8ba1e3fc37
+		summarizeBy: none
+		sourceColumn: occurrence_count
+
+	column status
+		dataType: string
+		lineageTag: c8510ba1-75cd-5d3a-af64-ceacf246a0ab
+		summarizeBy: none
+		sourceColumn: status
+
+	column resolved_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 8731e857-4e4b-5fa2-9b8a-29a3bb7207b2
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+	column acknowledged
+		dataType: boolean
+		lineageTag: 016f0395-0dd2-5c8a-a8f9-bdd77f7a649d
+		summarizeBy: none
+		sourceColumn: acknowledged
+
+	column ack_status
+		dataType: string
+		lineageTag: 05c0f12c-ad57-532d-98c2-e6f93c25f923
+		summarizeBy: none
+		sourceColumn: ack_status
+
+	column acknowledged_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 1e6a57e9-a7a8-5e62-92c5-34ecd1f0019b
+		summarizeBy: none
+		sourceColumn: acknowledged_at
+
+	column acknowledged_by
+		dataType: string
+		lineageTag: fae9ea4a-5129-50b1-94f1-10ba4a468da3
+		summarizeBy: none
+		sourceColumn: acknowledged_by
+
+	column related_incident_number
+		dataType: string
+		lineageTag: 9ff4bdda-fe2d-5f7d-9c33-b8102e27a0f7
+		summarizeBy: none
+		sourceColumn: related_incident_number
+
+	column related_incident_priority
+		dataType: string
+		lineageTag: 22b63bf3-22e9-5c87-a703-279a5caa3c12
+		summarizeBy: none
+		sourceColumn: related_incident_priority
+
+	column related_incident_state
+		dataType: string
+		lineageTag: 2cb4a57e-5810-5c19-83d3-995b013c24b4
+		summarizeBy: none
+		sourceColumn: related_incident_state
+
+	column duration_minutes
+		dataType: double
+		lineageTag: 28f2df6f-501a-5213-aa7b-940066b64736
+		summarizeBy: none
+		sourceColumn: duration_minutes
+
+	column is_synthetic
+		dataType: boolean
+		lineageTag: 49412241-da1a-5f3e-ac9d-31e1f1839415
+		summarizeBy: none
+		sourceColumn: is_synthetic
+
+	partition Alert = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Alerts = Source{[Schema="core",Item="alert"]}[Data],
+				    Incidents = Table.SelectColumns(Source{[Schema="core",Item="incident"]}[Data], {"incident_number", "priority", "current_state"}),
+				    // only links stated explicitly on the alert record are used
+				    Merged = Table.NestedJoin(Alerts, {"related_incident_number"}, Incidents, {"incident_number"}, "inc", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "inc", {"priority", "current_state"},
+				        {"related_incident_priority", "related_incident_state"}),
+				    FirstDate = Table.AddColumn(Expanded, "first_detected_date", each DateTime.Date([first_detected_at]), type date),
+				    Duration = Table.AddColumn(FirstDate, "duration_minutes", each
+				        Duration.TotalMinutes([last_detected_at] - [first_detected_at]), type number),
+				    Result = Table.AddColumn(Duration, "ack_status", each if [acknowledged] then "Acknowledged" else "Not acknowledged", type text)
+				in
+				    Result

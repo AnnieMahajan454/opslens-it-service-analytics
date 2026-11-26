@@ -1,0 +1,56 @@
+table 'Pipeline Run'
+	lineageTag: 8c4cc7db-32c8-5a98-93ab-3b6eca82ff46
+
+	measure 'Data As Of Label' = "Data as of " & FORMAT(MAX('Pipeline Run'[as_of]), "dd mmm yyyy hh:nn") & " (replayed snapshot)"
+		lineageTag: e42971ee-46ee-5e51-b7e0-243289319a2f
+
+	measure 'Last Refresh Label' = "Pipeline run " & FORMAT(MAX('Pipeline Run'[finished_at]), "dd mmm yyyy hh:nn") & " - " & MAX('Pipeline Run'[status])
+		lineageTag: c2f24adc-0b5a-5c9b-9521-f397070261b4
+
+	column run_id
+		dataType: int64
+		lineageTag: 917aaf6a-55a3-5754-a4c4-1bdf023fd632
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column started_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: f09c2617-8467-5b1c-b83c-b1cefbeccdb1
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column finished_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 65b5097f-a7cb-552e-b056-219af4fa202f
+		summarizeBy: none
+		sourceColumn: finished_at
+
+	column as_of
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: cbe83f2a-7600-5818-8933-919feae0dc5d
+		summarizeBy: none
+		sourceColumn: as_of
+
+	column status
+		dataType: string
+		lineageTag: 2746b301-5add-510e-a2c8-4fd5b3ecf372
+		summarizeBy: none
+		sourceColumn: status
+
+	column message
+		dataType: string
+		lineageTag: 1904a5c7-c757-5bc6-aa10-72c224c814a6
+		summarizeBy: none
+		sourceColumn: message
+
+	partition 'Pipeline Run' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Result = Source{[Schema="mart",Item="latest_run"]}[Data]
+				in
+				    Result

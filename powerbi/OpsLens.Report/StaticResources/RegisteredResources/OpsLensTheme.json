@@ -1,0 +1,38 @@
+{
+  "name": "OpsLens",
+  "dataColors": [
+    "#3A5A8C",
+    "#7C93B8",
+    "#14284B",
+    "#A9B8D0",
+    "#5B7DB1",
+    "#C9822B",
+    "#3F7D5C",
+    "#A63D40"
+  ],
+  "foreground": "#14284B",
+  "foregroundNeutralSecondary": "#5B6475",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F9",
+  "tableAccent": "#3A5A8C",
+  "good": "#3F7D5C",
+  "neutral": "#C9822B",
+  "bad": "#A63D40",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14284B",
+      "fontSize": 11
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#5B6475",
+      "fontSize": 9
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14284B",
+      "fontSize": 24
+    }
+  }
+}

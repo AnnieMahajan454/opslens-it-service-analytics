@@ -1,0 +1,89 @@
+table 'Attention Queue'
+	lineageTag: 8b94ecfa-ccaf-54ea-adf0-863e2aae8fc2
+
+	measure 'Attention Items' = COUNTROWS('Attention Queue') + 0
+		formatString: #,0
+		lineageTag: 64ca7087-adcf-5fe4-a42a-ebe48c8f04bc
+
+	column queue_rank
+		dataType: int64
+		lineageTag: f57f2d9f-2b29-51ed-b3f7-26ea1b635451
+		summarizeBy: none
+		sourceColumn: queue_rank
+
+	column item_type
+		dataType: string
+		lineageTag: 9c91e72b-5e19-5723-b389-3a925e8b28c0
+		summarizeBy: none
+		sourceColumn: item_type
+
+	column item_id
+		dataType: string
+		lineageTag: b7e3f1c6-9c92-54c2-a455-0ba2ad533e01
+		summarizeBy: none
+		sourceColumn: item_id
+
+	column issue
+		dataType: string
+		lineageTag: acadfed5-4937-5269-8f11-b12b4544b6c8
+		summarizeBy: none
+		sourceColumn: issue
+
+	column service_id
+		dataType: string
+		lineageTag: 07dd2413-4bda-5162-beb7-3293c54b7755
+		summarizeBy: none
+		sourceColumn: service_id
+
+	column severity
+		dataType: string
+		lineageTag: 51a2c95b-08a7-5ec5-97bc-7238af2e8c92
+		summarizeBy: none
+		sourceColumn: severity
+
+	column current_status
+		dataType: string
+		lineageTag: a4d523d9-d81a-5b4f-aa83-60062422232b
+		summarizeBy: none
+		sourceColumn: current_status
+
+	column responsible_team
+		dataType: string
+		lineageTag: 65322165-403e-5a45-a902-205769e66a72
+		summarizeBy: none
+		sourceColumn: responsible_team
+
+	column score
+		dataType: int64
+		lineageTag: 813acd97-19c7-5b29-93b5-2fe19e4abd02
+		summarizeBy: none
+		sourceColumn: score
+
+	column reasons
+		dataType: string
+		lineageTag: 372f09dc-9bbd-5cd6-9bd5-dc390b530e54
+		summarizeBy: none
+		sourceColumn: reasons
+
+	column suggested_action
+		dataType: string
+		lineageTag: 27284846-88fb-5eb9-a9d5-df37f1f99210
+		summarizeBy: none
+		sourceColumn: suggested_action
+
+	column age_hours
+		dataType: double
+		lineageTag: 168c5428-e3bb-5e4e-9488-c2769cf40658
+		summarizeBy: none
+		sourceColumn: age_hours
+
+	partition 'Attention Queue' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="mart",Item="attention_queue"]}[Data],
+				    Removed = Table.RemoveColumns(Data, {"as_of"}),
+				    Result = Table.TransformColumnTypes(Removed, {{"age_hours", type number}})
+				in
+				    Result

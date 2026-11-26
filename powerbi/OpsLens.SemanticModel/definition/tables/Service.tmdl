@@ -1,0 +1,167 @@
+table Service
+	lineageTag: e339ff67-8154-5bef-9817-ed57483e503c
+
+	measure 'Services' = COUNTROWS(Service)
+		formatString: 0
+		lineageTag: 2e650c4e-1401-5467-a99b-0c3c5f9716a0
+
+	measure 'Services Disrupted' = CALCULATE(COUNTROWS(Service), Service[health_status] = "Disrupted") + 0
+		formatString: 0
+		lineageTag: d74da658-f07d-5f7f-88f6-d9a38e1cf6da
+
+	measure 'Services Degraded' = CALCULATE(COUNTROWS(Service), Service[health_status] = "Degraded") + 0
+		formatString: 0
+		lineageTag: 6591e2d1-2253-5f59-98ac-4fde1dad0e21
+
+	measure 'Services in Maintenance' = CALCULATE(COUNTROWS(Service), Service[health_status] = "Maintenance") + 0
+		formatString: 0
+		lineageTag: 2cd457f4-d823-5d9a-837e-ed4d7820ee6f
+
+	measure 'Services Unknown' = CALCULATE(COUNTROWS(Service), Service[health_status] = "Unknown") + 0
+		formatString: 0
+		lineageTag: 27086b63-a180-57f2-b806-51611df5e6b3
+
+	measure 'Services Healthy' = CALCULATE(COUNTROWS(Service), Service[health_status] = "Healthy") + 0
+		formatString: 0
+		lineageTag: 8bb62b14-ccde-59e2-80c3-b770dd4fe897
+
+	column service_id
+		dataType: string
+		lineageTag: 30094c72-957f-50e6-9dcf-bccd273cd67b
+		summarizeBy: none
+		sourceColumn: service_id
+
+	column service_name
+		dataType: string
+		lineageTag: fe1e950a-275e-54f7-8788-59afd1f306a6
+		summarizeBy: none
+		sourceColumn: service_name
+
+	column criticality
+		dataType: int64
+		lineageTag: 34fb9e2c-7b64-531b-87da-af57e0290afb
+		summarizeBy: none
+		sourceColumn: criticality
+
+	column criticality_label
+		dataType: string
+		lineageTag: d92d3add-c408-50ee-a3aa-de4a55ff349b
+		summarizeBy: none
+		sourceColumn: criticality_label
+
+	column owner_team
+		dataType: string
+		lineageTag: 1f653a7d-dc4d-5409-8bfd-74fe13705144
+		summarizeBy: none
+		sourceColumn: owner_team
+
+	column monitoring_enabled
+		dataType: boolean
+		lineageTag: c4824e7d-d7e5-5d72-8212-1366b871e7c7
+		summarizeBy: none
+		sourceColumn: monitoring_enabled
+
+	column health_status
+		dataType: string
+		lineageTag: 20f3dd04-df3c-568d-a6ed-60fd568b5726
+		summarizeBy: none
+		sourceColumn: health_status
+
+	column health_sort
+		dataType: int64
+		lineageTag: 52e3fe69-7b95-59d4-a175-7829e37623bb
+		summarizeBy: none
+		sourceColumn: health_sort
+
+	column rule_id
+		dataType: string
+		lineageTag: 8eae715b-ea38-55ed-90ae-69e0c12625f0
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column reason
+		dataType: string
+		lineageTag: 768c66b0-11a9-57d2-8b01-abb061abb5af
+		summarizeBy: none
+		sourceColumn: reason
+
+	column evidence
+		dataType: string
+		lineageTag: 75a99401-912e-5708-a9bc-816687bb115b
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column conflicts
+		dataType: string
+		lineageTag: fea5fc79-bfe1-5073-9f7a-3b557ecca6a4
+		summarizeBy: none
+		sourceColumn: conflicts
+
+	column open_incidents
+		dataType: int64
+		lineageTag: fb2e308e-bc59-5a58-b34b-f4c44ce0ad64
+		summarizeBy: none
+		sourceColumn: open_incidents
+
+	column recent_p1_incidents
+		dataType: int64
+		lineageTag: e3de2aa3-ba7b-541c-807d-2f7d6644f8ae
+		summarizeBy: none
+		sourceColumn: recent_p1_incidents
+
+	column recent_p2_incidents
+		dataType: int64
+		lineageTag: 7d576c8c-21e3-5401-9883-6b1c2a06a1d4
+		summarizeBy: none
+		sourceColumn: recent_p2_incidents
+
+	column open_critical_alerts
+		dataType: int64
+		lineageTag: 31b44180-5f04-5f91-be44-47bd9ce2b660
+		summarizeBy: none
+		sourceColumn: open_critical_alerts
+
+	column open_warning_alerts
+		dataType: int64
+		lineageTag: 656c8331-dc59-5e01-bd88-202ee5f7c0f1
+		summarizeBy: none
+		sourceColumn: open_warning_alerts
+
+	column changes_in_progress
+		dataType: int64
+		lineageTag: c7c395d1-2f28-5050-91be-84740d0bdb92
+		summarizeBy: none
+		sourceColumn: changes_in_progress
+
+	column monitoring_signal
+		dataType: string
+		lineageTag: 23ee8c0f-6e3c-510b-bbc0-2f2da415e59d
+		summarizeBy: none
+		sourceColumn: monitoring_signal
+
+	column incident_signal
+		dataType: string
+		lineageTag: 9300aa31-42f5-59eb-93ca-b18a02ac5733
+		summarizeBy: none
+		sourceColumn: incident_signal
+
+	partition Service = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Services = Source{[Schema="ref",Item="service"]}[Data],
+				    Health = Source{[Schema="mart",Item="service_health"]}[Data],
+				    Merged = Table.NestedJoin(Services, {"service_id"}, Health, {"service_id"}, "h", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "h",
+				        {"health_status", "rule_id", "reason", "evidence", "conflicts", "open_incidents", "recent_p1_incidents",
+				         "recent_p2_incidents", "open_critical_alerts", "open_warning_alerts", "changes_in_progress",
+				         "monitoring_signal", "incident_signal"}),
+				    // a service without a health row is shown as Unknown, never as Healthy
+				    NoHealth = Table.ReplaceValue(Expanded, null, "Unknown", Replacer.ReplaceValue, {"health_status"}),
+				    Sorted = Table.AddColumn(NoHealth, "health_sort", each
+				        if [health_status] = "Disrupted" then 1 else if [health_status] = "Degraded" then 2
+				        else if [health_status] = "Maintenance" then 3 else if [health_status] = "Unknown" then 4 else 5, Int64.Type),
+				    Result = Table.RemoveColumns(Sorted, {"description"})
+				in
+				    Result

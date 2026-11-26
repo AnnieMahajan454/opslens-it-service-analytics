@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "OpsLens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "86d36d38-577e-50a1-8c03-ddf11fa045f1"
+  }
+}

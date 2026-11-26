@@ -1,0 +1,93 @@
+table 'Source Freshness'
+	lineageTag: ef524cb5-6356-5464-b577-2d35f315c540
+
+	measure 'Sources Not Fresh' = CALCULATE(COUNTROWS('Source Freshness'), 'Source Freshness'[freshness_status] <> "fresh") + 0
+		formatString: 0
+		lineageTag: 0b5f70b8-42d3-5047-889f-b66994d22d6f
+
+	column source_name
+		dataType: string
+		lineageTag: 0b5bc544-9532-5b2f-bdba-be3361000bf6
+		summarizeBy: none
+		sourceColumn: source_name
+
+	column last_attempt_status
+		dataType: string
+		lineageTag: 85da0b74-462e-59e8-a910-047c3c8fda0f
+		summarizeBy: none
+		sourceColumn: last_attempt_status
+
+	column last_attempt_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: f788411c-6b2a-5b15-a1ff-d5d3d4b219ae
+		summarizeBy: none
+		sourceColumn: last_attempt_at
+
+	column last_success_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 59a8a956-e79c-5857-bc16-757bbad83c56
+		summarizeBy: none
+		sourceColumn: last_success_at
+
+	column record_count
+		dataType: int64
+		lineageTag: 340268ea-bcad-5cb9-b604-a8e381b0d6da
+		summarizeBy: none
+		sourceColumn: record_count
+
+	column min_event_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: fe541a24-e17b-54a0-8018-558019e1e034
+		summarizeBy: none
+		sourceColumn: min_event_at
+
+	column max_event_at
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: e7bce59d-54ca-59f8-b929-199e78a61c6a
+		summarizeBy: none
+		sourceColumn: max_event_at
+
+	column hours_behind_as_of
+		dataType: double
+		lineageTag: 8c67adb1-ec23-5137-88e3-290376586a29
+		summarizeBy: none
+		sourceColumn: hours_behind_as_of
+
+	column freshness_limit_hours
+		dataType: double
+		lineageTag: 04db2c87-7570-5bdf-be18-5ff411c56bec
+		summarizeBy: none
+		sourceColumn: freshness_limit_hours
+
+	column freshness_status
+		dataType: string
+		lineageTag: 312c72d1-0b55-5446-89ef-85331ec0e270
+		summarizeBy: none
+		sourceColumn: freshness_status
+
+	column validation_issues
+		dataType: int64
+		lineageTag: c46b4153-4649-5972-8094-fef4dfa5720c
+		summarizeBy: none
+		sourceColumn: validation_issues
+
+	column note
+		dataType: string
+		lineageTag: 898be9e5-5d20-550a-8545-7f37d20da6eb
+		summarizeBy: none
+		sourceColumn: note
+
+	partition 'Source Freshness' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    Data = Source{[Schema="mart",Item="source_freshness"]}[Data],
+				    Removed = Table.RemoveColumns(Data, {"as_of"}),
+				    Result = Table.TransformColumnTypes(Removed, {{"hours_behind_as_of", type number}, {"freshness_limit_hours", type number}})
+				in
+				    Result

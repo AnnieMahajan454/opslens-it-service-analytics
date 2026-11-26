@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "f2dbd73e178fbebaf474",
+  "position": {
+    "x": 16,
+    "y": 356,
+    "z": 2400,
+    "height": 300,
+    "width": 200,
+    "tabOrder": 2400
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Definitions",
+                    "textStyle": {
+                      "color": "#14284B",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "SLA compliance: share of resolved incidents the source system marked made_sla = true.",
+                    "textStyle": {
+                      "color": "#5B6475",
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Open breaches: open incidents older than the reference target (P1 4h, P2 8h, P3 72h, P4 120h - an assumption).",
+                    "textStyle": {
+                      "color": "#5B6475",
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "MTTR: mean of resolved_at - opened_at in elapsed hours; incidents without resolved_at are excluded.",
+                    "textStyle": {
+                      "color": "#5B6475",
+                      "fontSize": "8pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

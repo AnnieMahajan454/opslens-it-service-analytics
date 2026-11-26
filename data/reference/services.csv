@@ -1,0 +1,11 @@
+service_id,service_name,criticality,criticality_label,owner_team,monitoring_enabled,description
+SVC01,Email & Collaboration,2,Medium,Messaging Team,true,"Mail, calendar and chat"
+SVC02,Identity & Access (SSO),1,High,Identity Team,true,"Single sign-on, directory and MFA"
+SVC03,Corporate Network & VPN,1,High,Network Operations,true,"Campus network, WAN links and remote access VPN"
+SVC04,ERP Finance,1,High,ERP Support,true,"General ledger, purchasing and invoicing"
+SVC05,HR Self-Service Portal,3,Low,HR Applications,false,"Leave requests and payslips; no monitoring agent installed"
+SVC06,Service Desk Platform,2,Medium,ITSM Platform Team,true,"Ticketing and self-service catalogue"
+SVC07,Customer Web Portal,1,High,Digital Channels,true,"Public customer-facing website"
+SVC08,Data Warehouse & Reporting,2,Medium,Data Platform Team,true,"Nightly loads and management reporting"
+SVC09,Endpoint Management,3,Low,End User Computing,true,"Laptop provisioning, patching and device management"
+SVC10,Payments API,1,High,Payments Engineering,true,"Card and bank-transfer payment processing"
