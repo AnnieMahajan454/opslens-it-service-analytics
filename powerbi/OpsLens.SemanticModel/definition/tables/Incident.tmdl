@@ -232,7 +232,8 @@ table Incident
 				    Numbers = Table.TransformColumnTypes(Kept, {{"sla_target_hours", type number}, {"resolution_hours", type number},
 				        {"age_hours", type number}, {"hours_since_update", type number}, {"priority_level", Int64.Type}}),
 				    Priority = Table.ReplaceValue(Numbers, null, "Unknown", Replacer.ReplaceValue, {"priority"}),
-				    OpenedDate = Table.AddColumn(Priority, "opened_date", each DateTime.Date([opened_at]), type date),
+				    NoGroup = Table.ReplaceValue(Priority, null, "(no group)", Replacer.ReplaceValue, {"assignment_group"}),
+				    OpenedDate = Table.AddColumn(NoGroup, "opened_date", each DateTime.Date([opened_at]), type date),
 				    ResolvedDate = Table.AddColumn(OpenedDate, "resolved_date", each
 				        if [resolved_at] = null then null else DateTime.Date([resolved_at]), type date),
 				    Result = Table.AddColumn(ResolvedDate, "open_or_resolved", each if [is_open] then "Open" else "Resolved / closed", type text)

@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "Alert.alert_id",
-              "nativeQueryRef": "Alert",
-              "displayName": "Alert"
+              "nativeQueryRef": "Alert ID",
+              "displayName": "Alert ID"
             },
             {
               "field": {
@@ -72,8 +72,8 @@
                 }
               },
               "queryRef": "Alert.alert_name",
-              "nativeQueryRef": "Alert",
-              "displayName": "Alert"
+              "nativeQueryRef": "Alert name",
+              "displayName": "Alert name"
             },
             {
               "field": {

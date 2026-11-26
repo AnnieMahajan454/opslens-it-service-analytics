@@ -6,6 +6,8 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
 ref table Service
 ref table Incident
 ref table Change

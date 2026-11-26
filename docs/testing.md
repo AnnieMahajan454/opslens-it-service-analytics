@@ -33,7 +33,9 @@ python -m opslens.pipeline --as-of "2016-06-01 09:00"   # staleness demo
 python -m opslens.pipeline --full-refresh          # back to the default snapshot
 ```
 
-## Not tested
+## Power BI
 
-- The Power BI report: Desktop opened the PBIP without errors, but a data refresh against PostgreSQL and the
-  rendering of each page have **not** been verified (see README, "Current limitations").
+Opened in Power BI Desktop 2.160 and refreshed against PostgreSQL. All five pages render with data and their
+KPI cards match the database (1,206 active incidents, 21 critical, 980 open breaches, 6 active alerts,
+3 services disrupted, SLA compliance 67.1%, MTTR 98.9 h). Export: [OpsLens_dashboard.pdf](OpsLens_dashboard.pdf).
+The Service Detail drill-through page has not been checked yet.

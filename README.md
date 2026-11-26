@@ -126,6 +126,8 @@ It is advisory only. Full table: [docs/business_rules.md](docs/business_rules.md
 
 `powerbi/OpsLens.pbip` – Import mode, PostgreSQL connector, parameters `PgServer` / `PgDatabase`.
 
+**Export of all five pages after a refresh: [docs/OpsLens_dashboard.pdf](docs/OpsLens_dashboard.pdf)** (Power BI Desktop 2.160, data as of 2016-05-31 15:00).
+
 | Page | Content |
 |---|---|
 | Operations Overview | active / critical incidents, open SLA breaches, active alerts, services disrupted, stale sources; top-12 attention queue; health donut; weekly trend; active and recent changes; data as-of and last pipeline run |
@@ -188,8 +190,7 @@ The change, alert and health figures depend on synthetic data and illustrate the
 
 ## Current limitations
 
-- **Power BI validation is incomplete.** Power BI Desktop 2.160 opened the PBIP without errors, but a refresh against
-  PostgreSQL and the visual layout of each page have not been verified. Screenshots will be added after that check.
+- The footer labels on each report page sit slightly clipped at the bottom edge (cosmetic).
 - Incidents have no service field; the category→service map is an assumption.
 - The source's SLA definitions are unknown; open-incident targets are reference assumptions.
 - Resolution times are elapsed hours (no business-hours calendar); source timestamps have no time zone.
